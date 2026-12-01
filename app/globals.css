@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Noto Sans HK", sans-serif;
+  --color-canvas: #f4fcff;
+  --color-paper: #f8f8f8;
+  --color-ink: #141414;
+  --color-steel: #515151;
+  --color-line: #979797;
+  --color-loco: #44b0e2;
+  --color-deep: #112c39;
+  --color-harbour: #7359a6;
+  --color-alert: #e76863;
+  --color-rose: #ffe8e6;
+}
+
+html,
+body {
+  background: #f4fcff;
+  color: #141414;
+}
+
+.font-figure {
+  font-family: var(--font-rubik), Rubik, sans-serif;
+}
+
+@keyframes alert-pulse {
+  50% {
+    border-color: rgb(231 104 99 / 0.55);
+  }
+}
+
+.alert-card {
+  animation: alert-pulse 2.4s ease-in-out infinite;
+}
+
+.leaflet-container {
+  z-index: 0;
+  isolation: isolate;
+  height: 100%;
+  width: 100%;
+}
