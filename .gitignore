@@ -1,0 +1,6 @@
+# Stitch staging downloads. Regenerated from the Stitch project.
+# DESIGN.md, SITE.md, prompts, and metadata.json stay tracked.
+.stitch/designs/
+
+# Project-local Stitch MCP config can hold an API key.
+.cursor/mcp.json

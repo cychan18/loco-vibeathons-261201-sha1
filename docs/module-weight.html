@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<style>
+  :root { color-scheme: light dark; }
+  html, body { margin: 0; }
+  .wrap { font-family: var(--font-sans); color: var(--foreground); padding: 0; }
+  .row { display: grid; grid-template-columns: 7.5rem 1fr 2.5rem; gap: 10px; align-items: center; margin: 0 0 10px; }
+  .name { font-size: 13px; line-height: 1.3; }
+  .track { height: 28px; background: var(--secondary); border-radius: var(--radius); overflow: hidden; }
+  .bar { height: 100%; border-radius: var(--radius); display: flex; align-items: center; padding-left: 10px; font-size: 12px; color: var(--primary-foreground); }
+  .w1 { width: 100%; background: var(--chart-1); }
+  .w2 { width: 78%; background: var(--chart-2); }
+  .w3 { width: 56%; background: var(--chart-3); }
+  .w4 { width: 34%; background: var(--chart-4); }
+  .ord { font-variant-numeric: tabular-nums; font-size: 13px; color: var(--muted-foreground); }
+  .note { margin: 6px 0 0; font-size: 12px; color: var(--muted-foreground); }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="row"><div class="name">Handoff</div><div class="track"><div class="bar w1">First</div></div><div class="ord">1</div></div>
+    <div class="row"><div class="name">Map</div><div class="track"><div class="bar w2">Second</div></div><div class="ord">2</div></div>
+    <div class="row"><div class="name">Proposal</div><div class="track"><div class="bar w3">Third</div></div><div class="ord">3</div></div>
+    <div class="row"><div class="name">Survey</div><div class="track"><div class="bar w4">Last</div></div><div class="ord">4</div></div>
+    <p class="note">Bar length is the build order on the day, matching score weight. The proposal is a required deliverable, so it stays third.</p>
+  </div>
+</body>
+</html>
