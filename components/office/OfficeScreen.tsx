@@ -56,7 +56,8 @@ export function OfficeScreen({
   const spot = spots.find((item) => item.id === selected) ?? null
 
   return (
-    <div className="min-h-dvh bg-[#F4FCFF] text-[#141414]">
+    <div className="flex min-h-dvh bg-[#F4FCFF] text-[#141414]">
+      <div className="flex min-w-0 flex-1 flex-col">
       <header className="flex items-center justify-between px-4 py-3 md:px-6">
         <div className="flex items-center gap-3">
           <span className="text-[22px] font-medium text-[#44B0E2]">LocoSpot</span>
@@ -89,13 +90,14 @@ export function OfficeScreen({
         ))}
       </div>
       <main className="flex flex-col gap-3 p-4 md:h-[calc(100dvh-132px)] md:px-6">
-        <section className={`min-h-[320px] overflow-hidden rounded-xl border border-[#979797]/40 bg-white md:h-[46%] ${tab === "board" ? "hidden md:block" : ""}`}>
+        <section className={`relative z-0 min-h-[320px] overflow-hidden rounded-xl border border-[#979797]/40 bg-white md:h-[46%] ${tab === "board" ? "hidden md:block" : ""}`}>
           <SpotMap spots={visible} onSelect={setSelected} />
         </section>
         <section className={`min-h-0 flex-1 overflow-auto rounded-xl border border-[#979797]/40 bg-white p-3 ${tab === "map" ? "hidden md:block" : ""}`}>
           <Board spots={spots} tasks={tasks} now={now} onStatus={onStatus} onLabelPhoto={onLabelPhoto} />
         </section>
       </main>
+      </div>
       {spot ? (
         <SpotFile
           spot={spot}
@@ -317,8 +319,7 @@ function SpotFile({
     void QRCode.toDataURL(url, { margin: 1, color: { dark: "#141414", light: "#F8F8F8" } }).then(setQr)
   }, [spot.id])
   return (
-    <div className="fixed inset-0 z-20 flex justify-end bg-[#141414]/30" onClick={onClose}>
-      <aside className="h-full w-full max-w-md overflow-auto bg-[#F8F8F8] p-5" onClick={(event) => event.stopPropagation()}>
+    <aside className="h-dvh w-full max-w-md shrink-0 overflow-auto border-l border-[#979797]/40 bg-[#F8F8F8] p-5 max-md:fixed max-md:inset-y-0 max-md:right-0 max-md:z-20 md:w-[22rem]">
         <button className="text-sm text-[#515151]" onClick={onClose}>
           返回地圖
         </button>
@@ -371,8 +372,7 @@ function SpotFile({
         <button className="mt-4 text-sm text-[#44B0E2]" onClick={() => router.push(`/field/${spot.id}`)}>
           去外勤頁
         </button>
-      </aside>
-    </div>
+    </aside>
   )
 }
 

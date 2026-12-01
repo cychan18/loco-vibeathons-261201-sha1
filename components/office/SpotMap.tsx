@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect } from "react"
+import { useEffect, useRef } from "react"
 import { MapContainer, Marker, TileLayer, Tooltip } from "react-leaflet"
 import L from "leaflet"
 import type { Spot } from "@/lib/model"
@@ -29,12 +29,23 @@ export default function SpotMap({
   spots: Spot[]
   onSelect: (id: string) => void
 }) {
+  const mapRef = useRef<L.Map | null>(null)
   useEffect(() => {
-    const map = document.querySelector(".leaflet-container")
-    map?.setAttribute("aria-label", "泊位地圖")
+    const map = mapRef.current
+    if (!map) return
+    map.getContainer().setAttribute("aria-label", "泊位地圖")
+    const observer = new ResizeObserver(() => map.invalidateSize())
+    observer.observe(map.getContainer())
+    return () => observer.disconnect()
   }, [])
   return (
-    <MapContainer center={[22.33, 114.17]} zoom={11} className="h-full w-full" scrollWheelZoom>
+    <MapContainer
+      ref={mapRef}
+      center={[22.33, 114.17]}
+      zoom={11}
+      className="z-0 h-full w-full"
+      scrollWheelZoom
+    >
       <TileLayer
         attribution='© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
         url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
