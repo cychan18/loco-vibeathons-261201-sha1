@@ -3,9 +3,9 @@ import type { Brand } from "@/convex/taskPlan"
 import { brandLabel } from "@/lib/model"
 
 const frame = {
-  locobike: { border: "#44B0E2", plate: "#44B0E2", text: "#112C39", label: "LocoBike" },
-  harbourgo: { border: "#7359A6", plate: "#7359A6", text: "#FFFFFF", label: "Harbour Go" },
-  shared: { border: "#44B0E2", plate: "#44B0E2", text: "#112C39", label: "LocoBike" },
+  locobike: { border: "#F5C400", plate: "#F5C400", text: "#112C39", label: "LocoBike" },
+  harbourgo: { border: "#73CF55", plate: "#73CF55", text: "#112C39", label: "Harbour Go" },
+  shared: { border: "#F5C400", plate: "#F5C400", text: "#112C39", label: "LocoBike" },
 } as const
 
 export function BrandFrame({
