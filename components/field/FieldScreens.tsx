@@ -95,6 +95,8 @@ export function FieldHome({
         <div>
           <p className="text-xs text-[#515151]">容量</p>
           <p className="font-figure text-[40px] font-bold leading-none text-[#112C39]">{Number.isFinite(liveCapacity) ? liveCapacity : 0}</p>
+          <p className="mt-2 text-sm text-[#515151]">可用面積 = 長 × 闊 × 0.8，再除 1.4 向下取整</p>
+          <p className="text-sm text-[#515151]">8 米 × 2 米 = 9</p>
         </div>
         <BrandFrame brand={brand} src={photo} alt="現場相" />
         <Label>現場相</Label>

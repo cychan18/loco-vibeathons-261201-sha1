@@ -2,12 +2,14 @@
 
 import type { ReactNode } from "react"
 import { BrandFrame } from "@/components/field/BrandFrame"
-import { capacity } from "@/lib/capacity"
+import { capacity, formatMeasure, usableArea } from "@/lib/capacity"
 import { brandLabel, frequencyLabel, type Spot } from "@/lib/model"
 import { clauseLines, suitabilityLines } from "@/lib/proposalCopy"
 
 export function ProposalPages({ spot, taskCount }: { spot: Spot; taskCount: number }) {
   const signed = spot.contractStatus === "signed"
+  const bikes = capacity(spot.lengthM, spot.widthM)
+  const usable = formatMeasure(usableArea(spot.lengthM, spot.widthM))
   return (
     <div className="min-h-dvh bg-[#F4FCFF] px-4 py-6 text-[#141414] print:bg-white">
       <div className="mx-auto mb-6 flex max-w-[800px] justify-end print:hidden">
@@ -36,7 +38,8 @@ export function ProposalPages({ spot, taskCount }: { spot: Spot; taskCount: numb
           <p>闊 {spot.widthM} 米</p>
           <p>安全緩衝兩成</p>
           <p>單車佔地 2 米 × 0.7 米</p>
-          <p className="font-figure mt-4 text-[40px] font-bold">{capacity(spot.lengthM, spot.widthM)}</p>
+          <p className="font-figure mt-4 text-[40px] font-bold">{bikes}</p>
+          <p className="font-figure mt-2 text-sm">可用面積 {usable}，{bikes} 部</p>
           <p className="text-sm text-[#515151]">可用面積 = 長 × 闊 × 0.8，再除 1.4 向下取整</p>
         </Sheet>
         <Sheet title="合作價值">
